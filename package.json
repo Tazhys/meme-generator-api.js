@@ -1,0 +1,65 @@
+{
+  "name": "meme-generator-api.js",
+  "version": "1.0.0",
+  "description": "TypeScript client for the Meme Generator API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "module": "dist/index.mjs",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "generate": "node scripts/generate-template-ids.mjs",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src/**/*.ts",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run clean && npm run build && npm run type-check",
+    "release": "npm version patch && npm publish"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tazhys/meme-generator-api.js.git"
+  },
+  "keywords": [
+    "meme",
+    "meme-generator",
+    "memes",
+    "image",
+    "typescript",
+    "api-client",
+    "discord"
+  ],
+  "author": "Tazhys",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Tazhys/meme-generator-api.js/issues"
+  },
+  "homepage": "https://mga.bbt.gg",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.45.0",
+    "prettier": "^3.0.0",
+    "rimraf": "^6.1.2",
+    "tsup": "^8.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^1.0.0"
+  }
+}

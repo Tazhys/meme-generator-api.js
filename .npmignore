@@ -1,0 +1,19 @@
+# Ignore source files
+src/
+
+# Ignore config files
+tsup.config.ts
+tsconfig.json
+.eslintrc.js
+.prettierrc
+
+# Ignore development files
+*.test.ts
+*.spec.ts
+test/
+__tests__/
+scripts/
+
+# Ignore build cache
+node_modules/
+dist/*.map
